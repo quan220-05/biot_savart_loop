@@ -1,12 +1,8 @@
 # Từ trường dòng điện tròn bằng định luật Biot–Savart
 
-Chương trình Python chia vòng dây tròn bán kính `R` thành `N` đoạn thẳng nhỏ, cộng từ trường
-do từng đoạn tạo ra (định luật Biot–Savart rời rạc), rồi vẽ đường sức từ có mũi tên.
+Chương trình Python ([main.py](main.py)) chia vòng dây tròn bán kính `R` (nằm trong mặt phẳng `xy`, tâm ở gốc tọa độ) thành `N = 100` đoạn thẳng nhỏ, cộng từ trường do từng đoạn tạo ra tại điểm khảo sát `P(x, y, z)` theo định luật Biot–Savart, và vẽ đồ thị đường sức từ có mũi tên trong mặt phẳng `xz`.
 
 $$\vec B(\vec P) \approx \frac{\mu_0 I}{4\pi}\sum_{k=1}^{N}\frac{\Delta\vec l_k \times \vec r_k}{|\vec r_k|^3},\qquad \vec r_k=\vec P-\vec M_k$$
-
-Vòng dây nằm trong mặt phẳng xy, tâm ở gốc tọa độ, trục đối xứng là z;
-dòng điện chạy ngược chiều kim đồng hồ (nhìn từ +z) khi `I > 0`.
 
 ## Cài đặt
 
@@ -14,36 +10,15 @@ dòng điện chạy ngược chiều kim đồng hồ (nhìn từ +z) khi `I > 
 pip install -r requirements.txt
 ```
 
-## Chạy
+## Chạy chương trình
 
 ```bash
-python main.py                 # nhập R, I, N và điểm P từ bàn phím (Enter = mặc định)
-python main.py --defaults      # dùng giá trị mặc định, không hỏi
+python main.py                 # nhập R, I, chiều dòng điện và điểm P từ bàn phím (Enter = mặc định)
+python main.py --defaults      # dùng giá trị mặc định (R = 0.1 m, I = 1 A, P = (0.05, 0, 0.05) m)
 python main.py --no-show       # chỉ lưu hình, không mở cửa sổ đồ thị
 ```
 
-Kết quả: in B tại tâm (số và giải tích), B tại điểm P, công thức trên trục (sympy),
-và lưu 4 hình vào `outputs/figures/`:
+## Kết quả đầu ra
 
-| File | Nội dung |
-|---|---|
-| `loop_3d.png` | Vòng dây 3D chia N đoạn, mũi tên Δl |
-| `field_lines.png` | Đường sức từ (streamplot có mũi tên) trong mặt phẳng xz |
-| `axis_comparison.png` | B_z trên trục: số vs giải tích |
-| `convergence.png` | Sai số tương đối tại tâm theo N (log–log) |
-
-## Kiểm thử
-
-```bash
-pytest
-```
-
-## Muốn sửa gì thì mở file nào
-
-| Muốn thay đổi | Sửa file |
-|---|---|
-| Hình dạng dây (vuông, solenoid, Helmholtz…) | `physics/geometry.py` |
-| Cách tính (vd. công thức đoạn thẳng hữu hạn) | `physics/biot_savart.py` |
-| Màu sắc, mật độ đường sức, kích thước hình | `visualization/field_lines.py` |
-| Giá trị mặc định R, I, N, kích thước lưới | `config.py` |
-| Cách nhập dữ liệu | `utils/input_handler.py` |
+- In ra các thành phần $B_x, B_y, B_z$ và độ lớn $|\vec B|$ tại điểm `P` theo đơn vị `µT` (có kiểm tra vùng quá gần dây `< 0.05R`).
+- Lưu đồ thị đường sức từ có mũi tên và ký hiệu chiều dòng điện ($\otimes/\odot$) tại `outputs/figures/duong_suc.png`.
